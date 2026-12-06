@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procesamiento | Supermercado Green</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="wrap bar">
+    <span class="brand"><strong>Supermercado</strong> Green</span>
+    <button id="logout" class="ghost" type="button">Cerrar sesión</button>
+    <nav class="tabs" aria-label="Principal">
+      <a href="admin.html">Home</a>
+      <a href="productos.html">Productos</a>
+      <a class="on" href="procesamiento.html">Procesamiento</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h1 class="ptitle" id="titulo"></h1>
+      <p class="sub" id="sub"></p>
+
+      <ol class="steps" aria-label="Pasos">
+        <li id="s1"><b>1</b>Seleccionar pedido</li>
+        <li class="line" aria-hidden="true"></li>
+        <li id="s2"><b>2</b>Visto bueno y destino</li>
+      </ol>
+
+      <!-- Paso 1: listado -->
+      <div id="vista-lista">
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr>
+                <th></th><th>N° pedido</th><th>Nombre completo</th><th>Estado</th><th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="sel-info"></p>
+        <div class="acts">
+          <button type="button" id="btn-procesar" disabled>Procesar</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: revisión (solo lectura) y destino -->
+      <div id="vista-detalle" hidden>
+        <div class="form-grid">
+          <div class="full"><label for="d-nombre">Nombre completo</label><input id="d-nombre" type="text" readonly></div>
+          <div><label for="d-run">RUN</label><input id="d-run" type="text" readonly></div>
+          <div><label for="d-telefono">Teléfono</label><input id="d-telefono" type="text" readonly></div>
+          <div><label for="d-correo">Correo electrónico</label><input id="d-correo" type="text" readonly></div>
+          <div><label for="d-direccion">Dirección</label><input id="d-direccion" type="text" readonly></div>
+        </div>
+
+        <div class="tbl" style="margin-top:16px">
+          <table>
+            <thead>
+              <tr><th>Cantidad</th><th>Producto</th><th class="num">Valor unitario</th><th class="num">Valor venta</th></tr>
+            </thead>
+            <tbody id="d-detalle"></tbody>
+            <tfoot>
+              <tr><td></td><td></td><td class="num">Total</td><td class="num" id="d-total"></td></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="form-grid" style="margin-top:20px">
+          <div>
+            <label for="vb">V.B. (visto bueno)</label>
+            <select id="vb">
+              <option value="">Selecciona...</option>
+              <option>Sí</option>
+              <option>No</option>
+              <option>Pendiente</option>
+            </select>
+          </div>
+          <div>
+            <label for="destino">Enviar a</label>
+            <select id="destino" disabled>
+              <option value="">Selecciona...</option>
+              <option>Bodega</option>
+              <option>Producción</option>
+            </select>
+            <small>Se habilita al elegir una opción de V.B.</small>
+          </div>
+        </div>
+
+        <div class="acts split" style="margin-top:20px">
+          <button type="button" id="btn-volver">← Volver</button>
+          <button type="button" id="btn-aceptar" disabled>Aceptar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <nav aria-label="Enlaces de interés">
+        <h2>Enlaces de interés</h2>
+        <a href="#">Facebook</a>
+        <a href="#">X</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </nav>
+      <p>© 2026 Supermercado Green SpA · RUT 76.123.456-7<br>
+         Santiago de Chile. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/procesamiento.js"></script>
+</body>
+</html>

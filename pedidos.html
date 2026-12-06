@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos | Supermercado Green</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="wrap bar">
+    <span class="brand"><strong>Supermercado</strong> Green</span>
+    <button id="logout" class="ghost" type="button">Cerrar sesión</button>
+    <nav class="tabs" aria-label="Principal">
+      <a href="user.html">Home</a>
+      <a class="on" href="pedidos.html">Pedidos</a>
+      <a href="pedido-ingresado.html">Pedido Ingresado</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h1 class="ptitle" id="titulo">Pedidos</h1>
+      <p class="sub">Todos los campos son obligatorios. El total se calcula con el detalle del pedido.</p>
+
+      <form id="form" novalidate>
+        <!-- Datos del cliente (RIU 4) -->
+        <div class="form-grid">
+          <div class="fld full">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" type="text" placeholder="ej. Camila Andrade" autocomplete="off">
+            <small></small>
+          </div>
+          <div class="fld">
+            <label for="run">RUN</label>
+            <input id="run" type="text" placeholder="12.345.678-K" autocomplete="off">
+            <small>Con puntos y guion. K en mayúscula.</small>
+          </div>
+          <div class="fld">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" type="tel" placeholder="+56987654321" autocomplete="off">
+            <small>Código de país + número.</small>
+          </div>
+          <div class="fld">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" placeholder="nombre@apellido.cl" autocomplete="off">
+            <small></small>
+          </div>
+          <div class="fld">
+            <label for="direccion">Dirección</label>
+            <input id="direccion" type="text" placeholder="Calle, número, comuna" autocomplete="off">
+            <small></small>
+          </div>
+        </div>
+
+        <!-- Detalle del pedido (Anexo 1) -->
+        <div class="sec">
+          <h2>Detalle pedido</h2>
+          <button type="button" id="btn-mas">+ Agregar fila</button>
+          <button type="button" id="btn-menos">− Eliminar fila</button>
+          <span class="cnt" id="cnt"></span>
+        </div>
+        <div class="tbl det" id="det">
+          <table>
+            <thead>
+              <tr>
+                <th>Cantidad</th><th>Producto</th>
+                <th class="num">Valor unitario</th><th class="num">Valor venta</th>
+              </tr>
+            </thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+        <p class="err" id="e-det" role="alert"></p>
+
+        <div class="tot">
+          <div>
+            <label for="total">Total</label>
+            <input id="total" type="text" value="$0" readonly>
+          </div>
+          <div class="acts">
+            <button type="button" id="btn-borrar">Borrar</button>
+            <button type="submit" id="btn-enviar">Enviar</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <nav aria-label="Enlaces de interés">
+        <h2>Enlaces de interés</h2>
+        <a href="#">Facebook</a>
+        <a href="#">X</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </nav>
+      <p>© 2026 Supermercado Green SpA · RUT 76.123.456-7<br>
+         Santiago de Chile. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

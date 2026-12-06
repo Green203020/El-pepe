@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar | Supermercado Green</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="wrap">
+    <span class="brand"><strong>Supermercado</strong> Green</span>
+  </header>
+
+  <main>
+    <form id="login" class="card" novalidate>
+      <h1>Ingresar al sistema</h1>
+      <p class="sub">Gestión de pedidos · Supermercado Green</p>
+
+      <label for="user">Usuario</label>
+      <input id="user" type="text" placeholder="ej. cliente" autocomplete="username">
+
+      <label for="pass">Contraseña</label>
+      <input id="pass" type="password" autocomplete="current-password">
+
+      <p id="msg" role="alert"></p>
+      <button type="submit">Ingresar</button>
+    </form>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <nav aria-label="Enlaces de interés">
+        <h2>Enlaces de interés</h2>
+        <a href="#">Facebook</a>
+        <a href="#">X</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </nav>
+      <p>© 2026 Supermercado Green SpA · RUT 76.123.456-7<br>
+         Santiago de Chile. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

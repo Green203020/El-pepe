@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos | Supermercado Green</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="wrap bar">
+    <span class="brand"><strong>Supermercado</strong> Green</span>
+    <button id="logout" class="ghost" type="button">Cerrar sesión</button>
+    <nav class="tabs" aria-label="Principal">
+      <a href="admin.html">Home</a>
+      <a class="on" href="productos.html">Productos</a>
+      <a href="procesamiento.html">Procesamiento de Pedido</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="vista-lista">
+      <h1 class="ptitle">Productos</h1>
+      <p class="sub">Inventario general. Selecciona una sola fila para editar o eliminar.</p>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th></th><th>Producto_número</th><th>Nombre</th>
+              <th class="num">Cantidad</th><th class="num">Valor</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="sel-info"></p>
+
+      <div class="acts">
+        <button type="button" id="btn-ingresar">Ingresar</button>
+        <button type="button" id="btn-editar" disabled>Editar</button>
+        <button type="button" id="btn-eliminar" class="btn-danger" disabled>Eliminar</button>
+      </div>
+    </section>
+
+    <section class="panel" id="vista-form" hidden>
+      <h1 class="ptitle" id="form-titulo"></h1>
+      <p class="sub" id="form-sub"></p>
+
+      <form id="form" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="f-id">Producto número</label>
+            <input id="f-id" type="text" readonly>
+          </div>
+          <div>
+            <label for="f-nombre">Nombre</label>
+            <input id="f-nombre" type="text" maxlength="60">
+          </div>
+          <div>
+            <label for="f-cantidad">Cantidad</label>
+            <input id="f-cantidad" type="number" min="0" step="1">
+            <small>Con cantidad 0 el producto se deshabilita solo.</small>
+          </div>
+          <div>
+            <label for="f-valor">Valor (CLP)</label>
+            <input id="f-valor" type="number" min="1" step="1">
+            <small id="f-valor-ayuda"></small>
+          </div>
+          <div>
+            <label for="f-estado">Estado</label>
+            <select id="f-estado">
+              <option>Habilitado</option>
+              <option>Deshabilitado</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="err" id="f-error" role="alert"></p>
+        <div class="acts split">
+          <button type="button" id="btn-volver">← Volver</button>
+          <span class="acts">
+            <button type="button" id="btn-borrar">Borrar</button>
+            <button type="submit">Guardar</button>
+          </span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <h2 id="modal-titulo"></h2>
+    <p id="modal-texto"></p>
+    <div class="acts">
+      <button type="button" id="modal-no" class="btn-sec">Cancelar</button>
+      <button type="button" id="modal-si"></button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <footer>
+    <div class="wrap foot">
+      <nav aria-label="Enlaces de interés">
+        <h2>Enlaces de interés</h2>
+        <a href="#">Facebook</a>
+        <a href="#">X</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </nav>
+      <p>© 2026 Supermercado Green SpA · RUT 76.123.456-7<br>
+         Santiago de Chile. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/productos.js"></script>
+</body>
+</html>

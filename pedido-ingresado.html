@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedido Ingresado | Supermercado Green</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="wrap bar">
+    <span class="brand"><strong>Supermercado</strong> Green</span>
+    <button id="logout" class="ghost" type="button">Cerrar sesión</button>
+    <nav class="tabs" aria-label="Principal">
+      <a href="user.html">Home</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a class="on" href="pedido-ingresado.html">Pedido Ingresado</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h1 class="ptitle">Pedidos ingresados</h1>
+      <p class="sub">Selecciona una sola fila para habilitar las acciones de edición y eliminación.</p>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th></th><th>N° pedido</th><th>Nombre completo</th><th>Correo</th>
+              <th>Teléfono</th><th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="sel-info"></p>
+
+      <div class="acts">
+        <button type="button" id="btn-editar" disabled>Editar</button>
+        <button type="button" id="btn-eliminar" class="btn-danger" disabled>Eliminar</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <nav aria-label="Enlaces de interés">
+        <h2>Enlaces de interés</h2>
+        <a href="#">Facebook</a>
+        <a href="#">X</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </nav>
+      <p>© 2026 Supermercado Green SpA · RUT 76.123.456-7<br>
+         Santiago de Chile. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/pedido-ingresado.js"></script>
+</body>
+</html>
